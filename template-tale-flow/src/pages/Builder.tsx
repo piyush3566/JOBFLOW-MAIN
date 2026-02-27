@@ -18,6 +18,7 @@ import {
 import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ResumeEnhancer } from "@/components/ResumeEnhancer";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const steps = [
   { label: "Personal", icon: User },
@@ -69,7 +70,7 @@ const Builder = () => {
             <div className="w-6 h-6 rounded-md gradient-primary flex items-center justify-center">
               <FileText className="w-3 h-3 text-primary-foreground" />
             </div>
-            <span className="gradient-text text-sm">JobFlow</span>
+            <span className="gradient-text text-sm hidden sm:inline">JobFlow</span>
           </div>
         </Link>
 
@@ -80,10 +81,10 @@ const Builder = () => {
                 key={s.label}
                 onClick={() => setCurrentStep(i)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${i === currentStep
-                    ? "gradient-primary text-primary-foreground"
-                    : i < currentStep
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-muted"
+                  ? "gradient-primary text-primary-foreground"
+                  : i < currentStep
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted"
                   }`}
               >
                 <s.icon className="w-3.5 h-3.5" />
@@ -100,14 +101,15 @@ const Builder = () => {
             className="rounded-xl gap-1.5 md:hidden"
             onClick={() => setShowPreview(!showPreview)}
           >
-            <Eye className="w-4 h-4" /> {showPreview ? "Edit" : "Preview"}
+            <Eye className="w-4 h-4" /> <span className="hidden sm:inline">{showPreview ? "Edit" : "Preview"}</span>
           </Button>
-          <Link to="/templates">
+          <Link to="/templates" className="hidden sm:block">
             <Button variant="outline" size="sm" className="rounded-xl gap-1.5">
               Templates
             </Button>
           </Link>
           <ResumeEnhancer />
+          <ThemeToggle />
           <Button size="sm" className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5" onClick={handleDownload}>
             <Download className="w-4 h-4" /> <span className="hidden sm:inline">Download PDF</span>
           </Button>

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Check, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { ResumePreview } from "@/components/resumeTemplates/ResumeTemplates";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const templates = [
   { id: "modern", name: "Modern", desc: "Clean indigo accents with a contemporary layout" },
@@ -20,16 +21,19 @@ const TemplateSelection = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="flex items-center gap-4 mb-8">
-          <Link to="/builder">
-            <Button variant="ghost" size="sm" className="gap-1.5 rounded-xl">
-              <ArrowLeft className="w-4 h-4" /> Back to Builder
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-2xl font-bold">Choose a Template</h1>
-            <p className="text-sm text-muted-foreground">Select the design that best fits your style — {templates.length} templates available</p>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <Link to="/builder">
+              <Button variant="ghost" size="sm" className="gap-1.5 rounded-xl">
+                <ArrowLeft className="w-4 h-4" /> Back to Builder
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-2xl font-bold">Choose a Template</h1>
+              <p className="text-sm text-muted-foreground">Select the design that best fits your style — {templates.length} templates available</p>
+            </div>
           </div>
+          <ThemeToggle />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -40,11 +44,10 @@ const TemplateSelection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
               onClick={() => setTemplate(t.id)}
-              className={`cursor-pointer rounded-2xl border-2 transition-all overflow-hidden group ${
-                data.selectedTemplate === t.id
-                  ? "border-primary shadow-elevated ring-2 ring-primary/20"
-                  : "border-border hover:border-primary/40 shadow-card hover:shadow-elevated"
-              }`}
+              className={`cursor-pointer rounded-2xl border-2 transition-all overflow-hidden group ${data.selectedTemplate === t.id
+                ? "border-primary shadow-elevated ring-2 ring-primary/20"
+                : "border-border hover:border-primary/40 shadow-card hover:shadow-elevated"
+                }`}
             >
               <div className="relative">
                 {data.selectedTemplate === t.id && (

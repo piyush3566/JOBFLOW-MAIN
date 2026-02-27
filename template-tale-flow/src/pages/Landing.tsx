@@ -65,11 +65,11 @@ const Landing = () => {
                 Build Your Resume Now <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <a href="#templates">
+            <Link to="/templates">
               <Button variant="outline" size="lg" className="rounded-xl px-8 h-12 text-base font-medium border-border/60">
                 View Templates
               </Button>
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div

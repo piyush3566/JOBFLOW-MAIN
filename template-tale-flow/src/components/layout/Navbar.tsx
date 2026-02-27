@@ -3,6 +3,7 @@ import { FileText, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -18,19 +19,23 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</a>
-          <a href="#templates" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Templates</a>
-          <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+          <a href="/#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</a>
+          <Link to="/templates" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Templates</Link>
+          <a href="/#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
           <Link to="/builder">
             <Button className="gradient-primary text-primary-foreground border-0 rounded-xl px-6">
               Build Resume
             </Button>
           </Link>
+          <ThemeToggle />
         </div>
 
-        <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-          {mobileOpen ? <X /> : <Menu />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button onClick={() => setMobileOpen(!mobileOpen)}>
+            {mobileOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -42,9 +47,9 @@ const Navbar = () => {
             className="md:hidden bg-card border-b border-border"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
-              <a href="#features" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Features</a>
-              <a href="#templates" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Templates</a>
-              <a href="#pricing" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Pricing</a>
+              <a href="/#features" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Features</a>
+              <Link to="/templates" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Templates</Link>
+              <a href="/#pricing" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Pricing</a>
               <Link to="/builder" onClick={() => setMobileOpen(false)}>
                 <Button className="gradient-primary text-primary-foreground border-0 rounded-xl w-full">Build Resume</Button>
               </Link>
