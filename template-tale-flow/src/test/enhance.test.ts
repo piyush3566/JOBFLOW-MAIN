@@ -64,6 +64,62 @@ describe("AI enhancement", () => {
     expect(second.experience).toEqual(resume.experience);
   });
 
+  const withText = (summary: string, description = "") => JSON.stringify({
+    ...resume,
+    personal: { ...resume.personal, summary },
+    experience: [{ ...resume.experience[0], description }],
+  });
+  const summaryAfter = async (summary: string, rewrite: string) => {
+    fetchMock.mockImplementation(async () => groqReply(JSON.stringify({ summary: rewrite })));
+    const response = await post(withText(summary));
+    return response.status === 200 ? (await response.json()).personal.summary : response.status;
+  };
+
+  it("asks again when a rewrite adds a claim, naming what to avoid", async () => {
+    fetchMock
+      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Develops responsive websites using React.", "experience.0": "Built 12 web pages for clients." })))
+      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Builds websites with React." })));
+    const result = await (await post(JSON.stringify(resume))).json();
+    expect(result.personal.summary).toBe("Builds websites with React.");
+    expect(result.experience[0].description).toBe("Built 12 web pages for clients.");
+    const retry = JSON.parse(JSON.parse(String(fetchMock.mock.calls[1][1].body)).messages[1].content);
+    expect(Object.keys(retry)).toEqual(["summary"]);
+    expect(retry.summary.avoid).toEqual(["responsive"]);
+  });
+
+  it("keeps the good rewrites when the second try fails", async () => {
+    fetchMock
+      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Led React projects.", "experience.0": "Built 12 web pages for clients." })))
+      .mockResolvedValueOnce(new Response("{}", { status: 500 }));
+    const response = await post(JSON.stringify(resume));
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result.personal.summary).toBe(resume.personal.summary);
+    expect(result.experience[0].description).toBe("Built 12 web pages for clients.");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["i make websites with react", "Develops responsive websites using React."],
+    ["i like working in teams a lot", "Collaborates effectively within cross-functional teams."],
+    ["fixed bugs in the web shop", "Fixed bugs in the web shop, improving performance."],
+    ["helped fix bugs in the web shop", "Resolved bugs in the web shop."],
+    ["made web pages for a small shop", "Built web pages with TypeScript for a small shop."],
+  ])("refuses to turn %j into %j", async (written, rewrite) => {
+    expect(await summaryAfter(written, rewrite)).toBe(422);
+  });
+
+  it.each([
+    ["i make websites with react and like working in teams", "Builds websites with React and enjoys working in teams."],
+    ["helped fix bugs in the web shop", "Helped fix bugs in the web shop."],
+    ["made the site responsive and managed 2 people", "Made the site responsive and managed 2 people."],
+    ["built apis with nodejs and aws\nwrote tests", "Built APIs with Node.js and AWS.\nWrote tests."],
+    ["studied computer science at night", "Studied Computer Science at night."],
+  ])("accepts an honest rewrite of %j", async (written, rewrite) => {
+    expect(await summaryAfter(written, rewrite)).toBe(rewrite);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("does not send contact details to Groq", async () => {
     fetchMock.mockResolvedValue(groqReply('{"summary":"Builds React websites."}'));
     await post(JSON.stringify(resume));
