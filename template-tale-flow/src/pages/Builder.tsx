@@ -16,9 +16,11 @@ import {
   ChevronLeft, ChevronRight, Download, Eye, FileText, ArrowLeft,
 } from "lucide-react";
 import { useRef } from "react";
+import { savePdf } from "@/lib/savePdf";
 import { useToast } from "@/hooks/use-toast";
 import { ResumeEnhancer } from "@/components/ResumeEnhancer";
 import { FontPicker } from "@/components/FontPicker";
+import { PrintableResume } from "@/components/PrintableResume";
 import { ResumeStorage } from "@/components/ResumeStorage";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -36,7 +38,6 @@ const stepComponents = [PersonalStep, EducationStep, ExperienceStep, SkillsStep,
 const Builder = () => {
   const { data, currentStep, setCurrentStep, setFont } = useResume();
   const [showPreview, setShowPreview] = useState(false);
-  const resumeRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -48,28 +49,15 @@ const Builder = () => {
   const StepComponent = stepComponents[currentStep];
   const progress = ((currentStep + 1) / steps.length) * 100;
 
-  const handleDownload = async () => {
-    if (!resumeRef.current) return;
-    try {
-      const html2pdf = (await import("html2pdf.js")).default;
-      html2pdf()
-        .set({
-          margin: 0,
-          filename: `${data.personal.fullName || "resume"}.pdf`,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
-          jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
-        })
-        .from(resumeRef.current)
-        .save();
-      toast({ title: "Downloading PDF", description: "Your resume is being generated." });
-    } catch {
-      toast({ title: "Error", description: "Could not generate PDF.", variant: "destructive" });
-    }
+  const handleSavePdf = () => {
+    toast({ title: "Saving your PDF", description: 'In the window that opens, choose "Save as PDF" as the printer.' });
+    savePdf(data.personal.fullName, data.font);
   };
 
   return (
     <div className="min-h-screen bg-background">
+      <PrintableResume data={data} />
+
       {/* Top Bar */}
       <div className="h-14 border-b border-border bg-card/80 backdrop-blur-xl flex items-center px-4 gap-4 sticky top-0 z-50">
         <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -120,8 +108,8 @@ const Builder = () => {
           </Link>
           <ResumeEnhancer />
           <ThemeToggle />
-          <Button size="sm" aria-label="Download PDF" className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5" onClick={handleDownload}>
-            <Download className="w-4 h-4" /> <span className="hidden lg:inline">Download PDF</span>
+          <Button size="sm" aria-label="Save as PDF" className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5" onClick={handleSavePdf}>
+            <Download className="w-4 h-4" /> <span className="hidden lg:inline">Save as PDF</span>
           </Button>
         </div>
       </div>
@@ -176,8 +164,8 @@ const Builder = () => {
                   Next: {steps[currentStep + 1].label} <ChevronRight className="w-4 h-4" />
                 </Button>
               ) : (
-                <Button onClick={handleDownload} className="rounded-xl gap-1.5">
-                  <Download className="w-4 h-4" /> Download PDF
+                <Button onClick={handleSavePdf} className="rounded-xl gap-1.5">
+                  <Download className="w-4 h-4" /> Save as PDF
                 </Button>
               )}
             </div>
@@ -188,7 +176,7 @@ const Builder = () => {
         <div className={`${showPreview ? "flex" : "hidden"} md:flex flex-col w-full md:w-1/2 xl:w-[60%] bg-muted/50 border-l border-border overflow-y-auto`}>
           <div className="flex flex-col gap-4 p-6 xl:flex-row xl:justify-center">
             <FontPicker value={data.font} onChange={setFont} sideFrom="xl" className="xl:sticky xl:top-6 xl:order-last xl:w-32 xl:shrink-0 xl:self-start" />
-            <div className="mx-auto w-full min-w-0 xl:mx-0 max-w-[650px] shadow-elevated rounded-lg overflow-hidden" ref={resumeRef}>
+            <div className="mx-auto w-full min-w-0 xl:mx-0 max-w-[650px] shadow-elevated rounded-lg overflow-hidden">
               <ResumePreview data={data} />
             </div>
           </div>

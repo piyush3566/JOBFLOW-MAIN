@@ -214,14 +214,14 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
   return (
     <div className="bg-white text-gray-700 p-8 min-h-[1056px] text-[13px] leading-relaxed" style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif", width: "100%" }}>
       <div className="text-center mb-6 pb-4 border-b border-gray-200">
-        <h1 className="text-xl font-light uppercase tracking-[0.3em] text-gray-900">{p.fullName || "Your Name"}</h1>
+        <h1 className="text-xl font-light uppercase tracking-wider text-gray-900">{p.fullName || "Your Name"}</h1>
         <ContactRow p={p} separator="•" className="justify-center mt-2 text-gray-400" />
         {p.summary && <p className="text-gray-500 mt-3 max-w-lg mx-auto text-sm">{p.summary}</p>}
       </div>
 
       {experience.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">Experience</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Experience</h2>
           <div className="border-l-2 border-gray-200 pl-4 space-y-3">
             {experience.map(e => (
               <div key={e.id}>
@@ -236,7 +236,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
 
       {education.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">Education</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Education</h2>
           <div className="border-l-2 border-gray-200 pl-4 space-y-3">
             {education.map(e => (
               <div key={e.id}>
@@ -250,7 +250,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
 
       {skills.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">Skills</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Skills</h2>
           <div className="flex flex-wrap gap-2">
             {skills.map(s => (
               <span key={s.id} className="text-xs text-gray-600 border border-gray-200 rounded-full px-2.5 py-0.5">{s.name}</span>
@@ -261,7 +261,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
 
       {projects.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">Projects</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Projects</h2>
           <div className="border-l-2 border-gray-200 pl-4 space-y-3">
             {projects.map(pr => (
               <div key={pr.id}>
@@ -276,7 +276,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
 
       {certifications.length > 0 && (
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">Certifications</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Certifications</h2>
           {certifications.map(c => (
             <div key={c.id} className="text-sm mb-1">{c.name}{c.issuer && ` — ${c.issuer}`}</div>
           ))}
@@ -292,9 +292,9 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
 export const ExecutiveTemplate = ({ data }: { data: ResumeData }) => {
   const { personal: p, education, experience, skills, projects, certifications } = data;
   return (
-    <div className="bg-white min-h-[1056px] text-[12.5px] leading-relaxed flex" style={{ fontFamily: "'Segoe UI', Tahoma, sans-serif", width: "100%" }}>
+    <div className="bg-white min-h-[1056px] text-[12.5px] leading-relaxed flex isolate" style={{ fontFamily: "'Segoe UI', Tahoma, sans-serif", width: "100%" }}>
       {/* Sidebar */}
-      <div className="w-[35%] bg-slate-800 text-white p-6">
+      <div className="resume-sidebar w-[35%] bg-slate-800 text-white p-6">
         <div className="mb-6">
           <div className="w-16 h-16 rounded-full bg-slate-600 flex items-center justify-center text-2xl font-bold mb-3">
             {(p.fullName || "?").charAt(0).toUpperCase()}
