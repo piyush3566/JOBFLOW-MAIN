@@ -51,7 +51,7 @@ export const ResumeEnhancer = () => {
                 <DialogHeader className="px-6 py-4 border-b">
                     <DialogTitle>Enhance Resume with AI</DialogTitle>
                     <DialogDescription>
-                        Using the Groq API to refine your resume content and fill in missing details.
+                        Improves the wording of your summary and descriptions. Everything else stays as you entered it.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -62,7 +62,7 @@ export const ResumeEnhancer = () => {
                                 <Wand2 className="w-8 h-8" />
                             </div>
                             <p className="text-muted-foreground mb-4">
-                                Click below to automatically enhance your resume using AI. We will improve your descriptions and fill in missing details.
+                                Click below to polish your summary and descriptions using AI. Check the result before you apply it.
                             </p>
                             <Button onClick={handleEnhance} disabled={loading} className="w-full max-w-sm gradient-primary text-primary-foreground border-0">
                                 <Wand2 className="w-4 h-4 mr-2" />

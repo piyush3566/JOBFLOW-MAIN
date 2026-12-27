@@ -4,7 +4,7 @@ A modern, AI-powered resume builder application built with React, TypeScript, an
 
 ## 🚀 Features
 
-- **AI-Powered Enhancement**: Utilizes the Groq API to automatically refine resume descriptions, improve professional tone, and fill in missing details.
+- **AI-Powered Enhancement**: Utilizes the Groq API to improve the wording of your summary and descriptions, without adding facts you did not write.
 - **Interactive Resume Builder**: A user-friendly interface to easily input and manage resume data (personal info, experience, education, skills, etc.).
 - **Real-time Preview**: See your resume updates in real-time as you edit.
 - **Modern UI/UX**: Built with Shadcn UI and Tailwind CSS for a sleek, responsive, and accessible design.
