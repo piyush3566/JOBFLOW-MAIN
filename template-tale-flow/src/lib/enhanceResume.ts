@@ -9,7 +9,11 @@ export async function enhanceResume(data: ResumeData): Promise<ResumeData> {
 
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) {
-    throw new Error(result?.error ?? "Failed to enhance resume. Please try again.");
+    // Vercel's rate limit replies with plain text, so it has no error message of its own.
+    const fallback = response.status === 429
+      ? "You've used the AI a few times in a row. Please wait a minute and try again."
+      : "Failed to enhance resume. Please try again.";
+    throw new Error(result?.error ?? fallback);
   }
 
   // Styling is the user's choice, so never let the AI change the template.

@@ -181,4 +181,11 @@ describe("AI enhancement", () => {
     fetchMock.mockResolvedValueOnce(Response.json({ error: "Nope" }, { status: 503 }));
     await expect(enhanceResume(resume)).rejects.toThrow("Nope");
   });
+
+  it("asks people to wait when Vercel's rate limit blocks them", async () => {
+    fetchMock.mockResolvedValueOnce(new Response("Too Many Requests", { status: 429 }));
+    await expect(enhanceResume(resume)).rejects.toThrow("wait a minute");
+    fetchMock.mockResolvedValueOnce(new Response("oops", { status: 500 }));
+    await expect(enhanceResume(resume)).rejects.toThrow("Failed to enhance resume");
+  });
 });
