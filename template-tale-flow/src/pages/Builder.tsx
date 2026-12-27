@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResume } from "@/context/ResumeContext";
 import { ResumePreview } from "@/components/resumeTemplates/ResumeTemplates";
@@ -18,6 +18,8 @@ import {
 import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ResumeEnhancer } from "@/components/ResumeEnhancer";
+import { FontPicker } from "@/components/FontPicker";
+import { ResumeStorage } from "@/components/ResumeStorage";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const steps = [
@@ -32,10 +34,16 @@ const steps = [
 const stepComponents = [PersonalStep, EducationStep, ExperienceStep, SkillsStep, ProjectsStep, CertificationsStep];
 
 const Builder = () => {
-  const { data, currentStep, setCurrentStep } = useResume();
+  const { data, currentStep, setCurrentStep, setFont } = useResume();
   const [showPreview, setShowPreview] = useState(false);
   const resumeRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  // Show each step from its top, not from where the last one was scrolled to.
+  useEffect(() => {
+    formRef.current?.scrollTo?.(0, 0);
+  }, [currentStep]);
 
   const StepComponent = stepComponents[currentStep];
   const progress = ((currentStep + 1) / steps.length) * 100;
@@ -70,7 +78,7 @@ const Builder = () => {
             <div className="w-6 h-6 rounded-md gradient-primary flex items-center justify-center">
               <FileText className="w-3 h-3 text-primary-foreground" />
             </div>
-            <span className="gradient-text text-sm hidden sm:inline">JobFlow</span>
+            <span className="text-sm text-foreground hidden sm:inline">JobFlow</span>
           </div>
         </Link>
 
@@ -125,13 +133,13 @@ const Builder = () => {
 
       {/* Mobile step indicator */}
       <div className="md:hidden flex items-center justify-between px-4 py-2 bg-card border-b border-border">
-        <Button variant="ghost" size="sm" disabled={currentStep === 0} onClick={() => setCurrentStep(currentStep - 1)}>
+        <Button variant="ghost" size="sm" aria-label="Previous step" disabled={currentStep === 0} onClick={() => setCurrentStep(currentStep - 1)}>
           <ChevronLeft className="w-4 h-4" />
         </Button>
         <span className="text-sm font-medium">
           Step {currentStep + 1} of {steps.length}: {steps[currentStep].label}
         </span>
-        <Button variant="ghost" size="sm" disabled={currentStep === steps.length - 1} onClick={() => setCurrentStep(currentStep + 1)}>
+        <Button variant="ghost" size="sm" aria-label="Next step" disabled={currentStep === steps.length - 1} onClick={() => setCurrentStep(currentStep + 1)}>
           <ChevronRight className="w-4 h-4" />
         </Button>
       </div>
@@ -139,8 +147,9 @@ const Builder = () => {
       {/* Main Content */}
       <div className="flex flex-1 h-[calc(100vh-62px)]">
         {/* Form Panel */}
-        <div className={`${showPreview ? "hidden" : "flex"} md:flex flex-col w-full md:w-1/2 lg:w-[45%] overflow-y-auto`}>
+        <div ref={formRef} className={`${showPreview ? "hidden" : "flex"} md:flex flex-col w-full md:w-1/2 xl:w-[40%] overflow-y-auto`}>
           <div className="p-6 max-w-2xl mx-auto w-full">
+            <ResumeStorage />
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep}
@@ -162,21 +171,24 @@ const Builder = () => {
               >
                 <ChevronLeft className="w-4 h-4" /> Previous
               </Button>
-              <Button
-                onClick={() => setCurrentStep(currentStep + 1)}
-                disabled={currentStep === steps.length - 1}
-                className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5"
-              >
-                Next <ChevronRight className="w-4 h-4" />
-              </Button>
+              {currentStep < steps.length - 1 ? (
+                <Button onClick={() => setCurrentStep(currentStep + 1)} className="rounded-xl gap-1.5">
+                  Next: {steps[currentStep + 1].label} <ChevronRight className="w-4 h-4" />
+                </Button>
+              ) : (
+                <Button onClick={handleDownload} className="rounded-xl gap-1.5">
+                  <Download className="w-4 h-4" /> Download PDF
+                </Button>
+              )}
             </div>
           </div>
         </div>
 
         {/* Preview Panel */}
-        <div className={`${showPreview ? "flex" : "hidden"} md:flex flex-col w-full md:w-1/2 lg:w-[55%] bg-muted/50 border-l border-border overflow-y-auto`}>
-          <div className="p-6 flex justify-center">
-            <div className="w-full max-w-[650px] shadow-elevated rounded-lg overflow-hidden" ref={resumeRef}>
+        <div className={`${showPreview ? "flex" : "hidden"} md:flex flex-col w-full md:w-1/2 xl:w-[60%] bg-muted/50 border-l border-border overflow-y-auto`}>
+          <div className="flex flex-col gap-4 p-6 xl:flex-row xl:justify-center">
+            <FontPicker value={data.font} onChange={setFont} sideFrom="xl" className="xl:sticky xl:top-6 xl:order-last xl:w-32 xl:shrink-0 xl:self-start" />
+            <div className="mx-auto w-full min-w-0 xl:mx-0 max-w-[650px] shadow-elevated rounded-lg overflow-hidden" ref={resumeRef}>
               <ResumePreview data={data} />
             </div>
           </div>

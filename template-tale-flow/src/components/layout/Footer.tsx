@@ -1,46 +1,28 @@
 import { FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 
+const links = [
+  { to: "/#ai", label: "AI polish" },
+  { to: "/#templates", label: "Templates" },
+  { to: "/#how", label: "How it works" },
+  { to: "/privacy", label: "Privacy" },
+];
+
 const Footer = () => (
-  <footer className="bg-card border-t border-border py-12">
-    <div className="container mx-auto px-4">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div>
-          <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold mb-3">
-            <div className="w-7 h-7 rounded-lg gradient-primary flex items-center justify-center">
-              <FileText className="w-3.5 h-3.5 text-primary-foreground" />
-            </div>
-            <span className="gradient-text">JobFlow</span>
-          </Link>
-          <p className="text-sm text-muted-foreground">Build professional resumes in minutes. Stand out from the crowd.</p>
-        </div>
-        <div>
-          <h4 className="font-semibold mb-3 text-sm">Product</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="/#features" className="hover:text-foreground transition-colors">Features</a></li>
-            <li><Link to="/templates" className="hover:text-foreground transition-colors">Templates</Link></li>
-            <li><a href="/#pricing" className="hover:text-foreground transition-colors">Pricing</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold mb-3 text-sm">Resources</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" className="hover:text-foreground transition-colors">Blog</a></li>
-            <li><a href="#" className="hover:text-foreground transition-colors">Resume Tips</a></li>
-            <li><a href="#" className="hover:text-foreground transition-colors">Career Guide</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold mb-3 text-sm">Legal</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a></li>
-            <li><a href="#" className="hover:text-foreground transition-colors">Terms of Service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} JobFlow. All rights reserved.
-      </div>
+  <footer className="border-t border-border px-4 py-10">
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
+          <FileText className="h-3.5 w-3.5 text-primary-foreground" />
+        </span>
+        JobFlow
+      </Link>
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} className="transition-colors hover:text-foreground">{l.label}</Link>
+        ))}
+      </nav>
+      <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} JobFlow</p>
     </div>
   </footer>
 );

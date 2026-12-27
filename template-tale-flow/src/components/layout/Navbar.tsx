@@ -1,63 +1,70 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText, Menu, X } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+const links = [
+  { to: "/#ai", label: "AI polish" },
+  { to: "/#templates", label: "Templates" },
+  { to: "/#how", label: "How it works" },
+];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-xl border-b border-border/50">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 xl:px-0">
         <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold">
-          <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-            <FileText className="w-4 h-4 text-primary-foreground" />
-          </div>
-          <span className="gradient-text">JobFlow</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+            <FileText className="h-4 w-4 text-primary-foreground" />
+          </span>
+          JobFlow
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          <a href="/#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</a>
-          <Link to="/templates" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Templates</Link>
-          <a href="/#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
-          <Link to="/builder">
-            <Button className="gradient-primary text-primary-foreground border-0 rounded-xl px-6">
-              Build Resume
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <Link key={l.to} to={l.to} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {l.label}
+            </Link>
+          ))}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button asChild className="rounded-xl px-5">
+              <Link to="/builder">Build my resume</Link>
             </Button>
-          </Link>
-          <ThemeToggle />
-        </div>
+          </div>
+        </nav>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
-          <button onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X /> : <Menu />}
-          </button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-xl"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-card border-b border-border"
-          >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
-              <a href="/#features" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Features</a>
-              <Link to="/templates" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Templates</Link>
-              <a href="/#pricing" className="text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Pricing</a>
-              <Link to="/builder" onClick={() => setMobileOpen(false)}>
-                <Button className="gradient-primary text-primary-foreground border-0 rounded-xl w-full">Build Resume</Button>
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      {mobileOpen && (
+        <nav aria-label="Main" className="flex flex-col gap-1 border-t border-border bg-background px-4 py-4 md:hidden">
+          {links.map((l) => (
+            <Link key={l.to} to={l.to} className="py-3 font-medium" onClick={() => setMobileOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+          <Button asChild className="mt-2 h-11 rounded-xl">
+            <Link to="/builder">Build my resume</Link>
+          </Button>
+        </nav>
+      )}
+    </header>
   );
 };
 

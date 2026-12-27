@@ -1,12 +1,8 @@
+import type { CSSProperties } from "react";
 import { ResumeData } from "@/context/ResumeContext";
+import { formatDate, formatDateRange } from "@/lib/dates";
+import { getFontStack } from "@/data/resumeFonts";
 import { Mail, Phone, Linkedin, Github, Globe } from "lucide-react";
-
-const formatDate = (d: string) => {
-  if (!d) return "Present";
-  const [y, m] = d.split("-");
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${months[parseInt(m) - 1]} ${y}`;
-};
 
 /* ─── Contact row helper ─── */
 const ContactRow = ({ p, separator = "|", className = "text-gray-500" }: { p: ResumeData["personal"]; separator?: string; className?: string }) => {
@@ -62,7 +58,7 @@ export const ModernTemplate = ({ data }: { data: ResumeData }) => {
             <div key={e.id} className="mb-3">
               <div className="flex justify-between items-baseline">
                 <div><span className="font-semibold">{e.role}</span>{e.company && <span className="text-gray-500"> — {e.company}</span>}</div>
-                <span className="text-xs text-gray-400 whitespace-nowrap ml-2">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                <span className="text-xs text-gray-400 whitespace-nowrap ml-2">{formatDateRange(e.startDate, e.endDate)}</span>
               </div>
               {e.description && <p className="text-gray-600 mt-0.5 whitespace-pre-line">{e.description}</p>}
             </div>
@@ -77,7 +73,7 @@ export const ModernTemplate = ({ data }: { data: ResumeData }) => {
             <div key={e.id} className="mb-3">
               <div className="flex justify-between items-baseline">
                 <div><span className="font-semibold">{e.degree}</span>{e.institution && <span className="text-gray-500"> — {e.institution}</span>}</div>
-                <span className="text-xs text-gray-400 whitespace-nowrap ml-2">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                <span className="text-xs text-gray-400 whitespace-nowrap ml-2">{formatDateRange(e.startDate, e.endDate)}</span>
               </div>
               {e.description && <p className="text-gray-600 mt-0.5">{e.description}</p>}
             </div>
@@ -150,7 +146,7 @@ export const ClassicTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-4">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-bold text-gray-900">{e.role}</h3>
-                  <span className="text-xs text-gray-400 italic whitespace-nowrap">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 italic whitespace-nowrap">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-gray-500 text-xs italic">{e.company}</div>
                 {e.description && <p className="text-gray-600 mt-1 whitespace-pre-line">{e.description}</p>}
@@ -166,7 +162,7 @@ export const ClassicTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-3">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-bold text-gray-900">{e.degree}</h3>
-                  <span className="text-xs text-gray-400 italic whitespace-nowrap">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 italic whitespace-nowrap">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-gray-500 text-xs italic">{e.institution}</div>
                 {e.description && <p className="text-gray-600 mt-1">{e.description}</p>}
@@ -230,7 +226,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
             {experience.map(e => (
               <div key={e.id}>
                 <div className="font-medium text-gray-900">{e.role} <span className="font-normal text-gray-400">at {e.company}</span></div>
-                <div className="text-xs text-gray-400">{formatDate(e.startDate)} – {formatDate(e.endDate)}</div>
+                <div className="text-xs text-gray-400">{formatDateRange(e.startDate, e.endDate)}</div>
                 {e.description && <p className="text-gray-500 mt-0.5 whitespace-pre-line">{e.description}</p>}
               </div>
             ))}
@@ -245,7 +241,7 @@ export const MinimalTemplate = ({ data }: { data: ResumeData }) => {
             {education.map(e => (
               <div key={e.id}>
                 <div className="font-medium text-gray-900">{e.degree}</div>
-                <div className="text-xs text-gray-400">{e.institution} · {formatDate(e.startDate)} – {formatDate(e.endDate)}</div>
+                <div className="text-xs text-gray-400">{[e.institution, formatDateRange(e.startDate, e.endDate)].filter(Boolean).join(" · ")}</div>
               </div>
             ))}
           </div>
@@ -367,7 +363,7 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-4">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-bold text-slate-800">{e.role}</h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-xs text-emerald-600 font-medium">{e.company}</div>
                 {e.description && <p className="text-gray-600 mt-1 whitespace-pre-line">{e.description}</p>}
@@ -383,7 +379,7 @@ export const ExecutiveTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-3">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-bold text-slate-800">{e.degree}</h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-xs text-emerald-600 font-medium">{e.institution}</div>
                 {e.description && <p className="text-gray-600 mt-1">{e.description}</p>}
@@ -439,7 +435,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-4 pl-4 border-l-2 border-indigo-100">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-semibold text-gray-900">{e.role}</h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap bg-gray-50 rounded-full px-2 py-0.5">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 whitespace-nowrap bg-gray-50 rounded-full px-2 py-0.5">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-xs text-indigo-500 font-medium">{e.company}</div>
                 {e.description && <p className="text-gray-600 mt-1 whitespace-pre-line">{e.description}</p>}
@@ -457,7 +453,7 @@ export const CreativeTemplate = ({ data }: { data: ResumeData }) => {
               <div key={e.id} className="mb-3 pl-4 border-l-2 border-indigo-100">
                 <div className="flex justify-between items-baseline">
                   <h3 className="font-semibold text-gray-900">{e.degree}</h3>
-                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDate(e.startDate)} – {formatDate(e.endDate)}</span>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">{formatDateRange(e.startDate, e.endDate)}</span>
                 </div>
                 <div className="text-xs text-indigo-500 font-medium">{e.institution}</div>
                 {e.description && <p className="text-gray-600 mt-1">{e.description}</p>}
@@ -545,7 +541,7 @@ export const DeveloperTemplate = ({ data }: { data: ResumeData }) => {
             <div key={e.id} className="mb-3 pl-4">
               <div className="flex justify-between items-baseline">
                 <div><span className="text-emerald-600 font-semibold">{e.role}</span> <span className="text-gray-400">@</span> <span className="text-blue-600">{e.company}</span></div>
-                <span className="text-xs text-gray-400">{formatDate(e.startDate)} → {formatDate(e.endDate)}</span>
+                <span className="text-xs text-gray-400">{formatDateRange(e.startDate, e.endDate, "→")}</span>
               </div>
               {e.description && <p className="text-gray-600 mt-0.5 whitespace-pre-line">{e.description}</p>}
             </div>
@@ -561,7 +557,7 @@ export const DeveloperTemplate = ({ data }: { data: ResumeData }) => {
             <div key={e.id} className="mb-2 pl-4">
               <div className="flex justify-between items-baseline">
                 <span className="font-semibold text-gray-800">{e.degree}</span>
-                <span className="text-xs text-gray-400">{formatDate(e.startDate)} → {formatDate(e.endDate)}</span>
+                <span className="text-xs text-gray-400">{formatDateRange(e.startDate, e.endDate, "→")}</span>
               </div>
               <div className="text-xs text-blue-600">{e.institution}</div>
             </div>
@@ -628,7 +624,13 @@ const templates: Record<string, React.ComponentType<{ data: ResumeData }>> = {
 
 export const ResumePreview = ({ data }: { data: ResumeData }) => {
   const Template = templates[data.selectedTemplate] || ModernTemplate;
-  return <Template data={data} />;
+  const stack = getFontStack(data.font);
+  if (!stack) return <Template data={data} />;
+  return (
+    <div className="resume-font" style={{ "--resume-font": stack } as CSSProperties}>
+      <Template data={data} />
+    </div>
+  );
 };
 
 export default ResumePreview;
