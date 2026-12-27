@@ -34,9 +34,9 @@ describe("AI enhancement", () => {
   it("changes only the rewritten text and keeps everything else", async () => {
     fetchMock.mockResolvedValue(groqReply(JSON.stringify({
       summary: "Web developer building React websites.",
-      "experience.0": "Built 12 web pages for clients.",
-      "experience.1": "Invented job",
-      "education.0": "Invented coursework",
+      "experience_0": "Built 12 web pages for clients.",
+      "experience_1": "Invented job",
+      "education_0": "Invented coursework",
       personal: { phone: "+1-555-123-4567" },
       skills: ["Kubernetes"],
     })));
@@ -53,13 +53,13 @@ describe("AI enhancement", () => {
   it("keeps the user's text when a rewrite invents numbers or has the wrong type", async () => {
     fetchMock.mockResolvedValue(groqReply(JSON.stringify({
       summary: "Developer with 5+ years of experience.",
-      "experience.0": "Built 12 web pages for clients.",
+      "experience_0": "Built 12 web pages for clients.",
     })));
     const first = await (await post(JSON.stringify(resume))).json();
     expect(first.personal.summary).toBe(resume.personal.summary);
     expect(first.experience[0].description).toBe("Built 12 web pages for clients.");
 
-    fetchMock.mockResolvedValue(groqReply(JSON.stringify({ summary: "Builds React websites.", "experience.0": ["a", "b"] })));
+    fetchMock.mockResolvedValue(groqReply(JSON.stringify({ summary: "Builds React websites.", "experience_0": ["a", "b"] })));
     const second = await (await post(JSON.stringify(resume))).json();
     expect(second.experience).toEqual(resume.experience);
   });
@@ -77,7 +77,7 @@ describe("AI enhancement", () => {
 
   it("asks again when a rewrite adds a claim, naming what went wrong", async () => {
     fetchMock
-      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Develops responsive websites using React.", "experience.0": "Built 12 web pages for clients." })))
+      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Develops responsive websites using React.", "experience_0": "Built 12 web pages for clients." })))
       .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Builds websites with React." })));
     const result = await (await post(JSON.stringify(resume))).json();
     expect(result.personal.summary).toBe("Builds websites with React.");
@@ -89,7 +89,7 @@ describe("AI enhancement", () => {
 
   it("keeps the good rewrites when the second try fails", async () => {
     fetchMock
-      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Led React projects.", "experience.0": "Built 12 web pages for clients." })))
+      .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Led React projects.", "experience_0": "Built 12 web pages for clients." })))
       .mockResolvedValueOnce(new Response("{}", { status: 500 }));
     const response = await post(JSON.stringify(resume));
     expect(response.status).toBe(200);
@@ -123,6 +123,18 @@ describe("AI enhancement", () => {
   ])("accepts an honest rewrite of %j", async (written, rewrite) => {
     expect(await summaryAfter(written, rewrite)).toBe(rewrite);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for strict JSON with one key per text, and keeps line breaks", async () => {
+    const lines = "Made 12 web pages for clients.\nHelped fix bugs.";
+    fetchMock.mockResolvedValue(groqReply(JSON.stringify({ summary: "Builds websites with React.", experience_0: lines })));
+    const result = await (await post(withText("i make websites with react", "made 12 web pages for clients\nhelped fix bugs"))).json();
+    expect(result.experience[0].description).toBe(lines);
+    const { type, json_schema } = JSON.parse(String(fetchMock.mock.calls[0][1].body)).response_format;
+    expect(type).toBe("json_schema");
+    expect(json_schema.strict).toBe(true);
+    expect(json_schema.schema.required).toEqual(["summary", "experience_0"]);
+    expect(Object.keys(json_schema.schema.properties)).toEqual(["summary", "experience_0"]);
   });
 
   it("does not send contact details to Groq", async () => {
