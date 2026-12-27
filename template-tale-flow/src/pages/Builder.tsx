@@ -93,7 +93,7 @@ const Builder = () => {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${i === currentStep
                   ? "gradient-primary text-primary-foreground"
                   : i < currentStep
-                    ? "bg-primary/10 text-primary"
+                    ? "bg-primary/10 text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted"
                   }`}
               >

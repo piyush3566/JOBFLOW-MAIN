@@ -94,7 +94,7 @@ const Landing = () => {
         </section>
 
         {/* AI polish */}
-        <section id="ai" className="scroll-mt-16 border-y border-border bg-card px-4 py-16 lg:py-24">
+        <section id="ai" className="scroll-mt-16 border-y border-border bg-accent/40 px-4 py-16 lg:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className="max-w-2xl font-display text-3xl font-bold sm:text-4xl">Rough notes in, clear lines out</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
@@ -140,7 +140,7 @@ const Landing = () => {
                     <button
                       type="button"
                       onClick={() => startWith(t.id)}
-                      className="font-semibold after:absolute after:inset-0 after:rounded-md group-hover:text-primary focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-background"
+                      className="font-semibold after:absolute after:inset-0 after:rounded-md group-hover:text-accent-foreground focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-background"
                     >
                       <span className="sr-only">Start with </span>
                       {t.name}
@@ -160,7 +160,7 @@ const Landing = () => {
             <ol className="mt-10 grid gap-10 md:grid-cols-3">
               {steps.map((s, i) => (
                 <li key={s.title}>
-                  <span aria-hidden="true" className="font-display text-5xl font-bold text-primary">{i + 1}</span>
+                  <span aria-hidden="true" className="font-display text-5xl font-bold text-accent-foreground">{i + 1}</span>
                   <h3 className="mt-3 text-lg">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{s.desc}</p>
                 </li>

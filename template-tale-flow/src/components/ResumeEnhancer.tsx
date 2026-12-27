@@ -58,7 +58,7 @@ export const ResumeEnhancer = () => {
                 <div className="flex-1 overflow-hidden p-6 gap-6 flex flex-col">
                     {!enhancedData && !loading && (
                         <div className="flex flex-col gap-4 max-w-md mx-auto mt-10 w-full items-center text-center">
-                            <div className="p-4 rounded-full bg-primary/10 text-primary mb-2">
+                            <div className="p-4 rounded-full bg-primary/10 text-accent-foreground mb-2">
                                 <Wand2 className="w-8 h-8" />
                             </div>
                             <p className="text-muted-foreground mb-4">
@@ -73,7 +73,7 @@ export const ResumeEnhancer = () => {
 
                     {loading && (
                         <div className="flex flex-col items-center justify-center h-full gap-4">
-                            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                            <Loader2 className="w-8 h-8 animate-spin text-accent-foreground" />
                             <p className="text-muted-foreground">Enhancing your resume...</p>
                         </div>
                     )}
@@ -89,7 +89,7 @@ export const ResumeEnhancer = () => {
                                 </div>
                             </div>
                             <div className="flex-1 flex flex-col gap-2 overflow-hidden">
-                                <h3 className="font-semibold text-center text-primary">Enhanced</h3>
+                                <h3 className="font-semibold text-center text-accent-foreground">Enhanced</h3>
                                 <div className="flex-1 border border-primary/50 rounded-lg overflow-y-auto bg-primary/5 p-4 relative">
                                     <div style={{ transform: 'scale(0.65)', transformOrigin: 'top left', width: '150%' }}>
                                         <ResumePreview data={enhancedData} />
