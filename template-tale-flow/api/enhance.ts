@@ -53,7 +53,7 @@ function collectEntries(resume: Record<string, unknown>): Record<string, Entry> 
       const text = isObject(item) ? asText(item.description) : "";
       if (!isObject(item) || !text) return;
       const context = contextFields.map((field) => asText(item[field])).filter(Boolean).join(", ");
-      entries[`${section}.${index}`] = { text, context };
+      entries[`${section}_${index}`] = { text, context };
     });
   }
   return entries;
@@ -124,12 +124,27 @@ function applyRewrites(resume: Record<string, unknown>, rewrites: Record<string,
     if (key === "summary") {
       (result.personal as Record<string, unknown>).summary = text;
     } else {
-      const [section, index] = key.split(".");
+      const [section, index] = key.split("_");
       (result[section] as Record<string, unknown>[])[Number(index)].description = text;
     }
   }
   return result;
 }
+
+/** Strict mode makes Groq return valid JSON with exactly these keys. Plain JSON mode often failed on text with line breaks. */
+const replyFormat = (keys: string[]) => ({
+  type: "json_schema" as const,
+  json_schema: {
+    name: "rewrites",
+    strict: true,
+    schema: {
+      type: "object",
+      properties: Object.fromEntries(keys.map((key) => [key, { type: "string" }])),
+      required: keys,
+      additionalProperties: false,
+    },
+  },
+});
 
 async function requestRewrites(groq: Groq, entries: Record<string, Entry>, options?: { timeout: number; maxRetries: number }) {
   const completion = await groq.chat.completions.create(
@@ -140,7 +155,7 @@ async function requestRewrites(groq: Groq, entries: Record<string, Entry>, optio
       ],
       model: MODEL,
       temperature: 0.1,
-      response_format: { type: "json_object" },
+      response_format: replyFormat(Object.keys(entries)),
     },
     options,
   );
