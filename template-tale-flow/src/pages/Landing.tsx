@@ -18,9 +18,9 @@ const steps = [
 
 // Real results from the app's AI. "mark" is the part to highlight.
 const rewrites = [
-  { section: "Experience", before: "made 12 web pages for clients", mark: "Developed", after: " 12 client web pages." },
-  { section: "Education", before: "studied computer science, did a final project on web apps", mark: "Studied Computer Science and completed", after: " a final project focused on web application development." },
-  { section: "Project", before: "app where you can add and remove tasks", mark: "Created a React-based Todo application", after: " enabling users to add and remove tasks." },
+  { section: "Summary", before: "i make websites with react and like working in teams", mark: "Builds websites with React", after: " and enjoys working in teams" },
+  { section: "Experience", before: "served customers and did the till", mark: "Served customers", after: " and operated the till" },
+  { section: "Project", before: "predicts house prices, i used a kaggle dataset", mark: "Predicts house prices", after: " using a Kaggle dataset" },
 ];
 
 const Landing = () => {

@@ -75,7 +75,7 @@ describe("AI enhancement", () => {
     return response.status === 200 ? (await response.json()).personal.summary : response.status;
   };
 
-  it("asks again when a rewrite adds a claim, naming what to avoid", async () => {
+  it("asks again when a rewrite adds a claim, naming what went wrong", async () => {
     fetchMock
       .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Develops responsive websites using React.", "experience.0": "Built 12 web pages for clients." })))
       .mockResolvedValueOnce(groqReply(JSON.stringify({ summary: "Builds websites with React." })));
@@ -84,7 +84,7 @@ describe("AI enhancement", () => {
     expect(result.experience[0].description).toBe("Built 12 web pages for clients.");
     const retry = JSON.parse(JSON.parse(String(fetchMock.mock.calls[1][1].body)).messages[1].content);
     expect(Object.keys(retry)).toEqual(["summary"]);
-    expect(retry.summary.avoid).toEqual(["responsive"]);
+    expect(retry.summary.problems).toEqual(['added "responsive"']);
   });
 
   it("keeps the good rewrites when the second try fails", async () => {
@@ -104,6 +104,9 @@ describe("AI enhancement", () => {
     ["i like working in teams a lot", "Collaborates effectively within cross-functional teams."],
     ["fixed bugs in the web shop", "Fixed bugs in the web shop, improving performance."],
     ["helped fix bugs in the web shop", "Resolved bugs in the web shop."],
+    ["made 3 charts for my manager", "Created charts for my manager."],
+    ["got 8.2 cgpa, was in coding club", "Achieved CGPA and participated in coding club."],
+    ["trained new people in the shop", "Trained three new people in the shop."],
     ["made web pages for a small shop", "Built web pages with TypeScript for a small shop."],
   ])("refuses to turn %j into %j", async (written, rewrite) => {
     expect(await summaryAfter(written, rewrite)).toBe(422);
@@ -114,6 +117,8 @@ describe("AI enhancement", () => {
     ["helped fix bugs in the web shop", "Helped fix bugs in the web shop."],
     ["made the site responsive and managed 2 people", "Made the site responsive and managed 2 people."],
     ["built apis with nodejs and aws\nwrote tests", "Built APIs with Node.js and AWS.\nWrote tests."],
+    ["trained 2 new people in the shop", "Trained two new people in the shop."],
+    ["made 1 website for a local shop", "Made a website for a local shop."],
     ["studied computer science at night", "Studied Computer Science at night."],
   ])("accepts an honest rewrite of %j", async (written, rewrite) => {
     expect(await summaryAfter(written, rewrite)).toBe(rewrite);
