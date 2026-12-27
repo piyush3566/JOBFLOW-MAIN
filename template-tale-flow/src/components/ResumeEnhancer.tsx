@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from "@/components/ui/button";
 import { ResumePreview } from "@/components/resumeTemplates/ResumeTemplates";
 import { useResume, ResumeData } from "@/context/ResumeContext";
-import { enhanceResumeWithGroq } from "@/lib/groq";
+import { enhanceResume } from "@/lib/enhanceResume";
 import { Loader2, Wand2, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -16,21 +16,14 @@ export const ResumeEnhancer = () => {
     const [loading, setLoading] = useState(false);
     const [enhancedData, setEnhancedData] = useState<ResumeData | null>(null);
     const handleEnhance = async () => {
-        const keyToUse = import.meta.env.VITE_GROQ_API_KEY;
-
-        if (!keyToUse) {
-            toast.error("Missing Groq API Key in environment variables.");
-            return;
-        }
-
         setLoading(true);
         try {
-            const enhanced = await enhanceResumeWithGroq(data, keyToUse);
+            const enhanced = await enhanceResume(data);
             setEnhancedData(enhanced);
             toast.success("Resume enhanced successfully!");
         } catch (error) {
             console.error(error);
-            toast.error("Failed to enhance resume. Please check your API configuration.");
+            toast.error(error instanceof Error ? error.message : "Failed to enhance resume. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -48,9 +41,10 @@ export const ResumeEnhancer = () => {
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline" className="gap-2 gradient-primary text-primary-foreground border-0">
+                <Button variant="outline" size="sm" aria-label="Enhance with AI" className="rounded-xl gap-1.5 gradient-primary text-primary-foreground border-0">
                     <Wand2 className="w-4 h-4" />
-                    Enhance with AI
+                    <span className="lg:hidden">AI</span>
+                    <span className="hidden lg:inline">Enhance with AI</span>
                 </Button>
             </DialogTrigger>
             <DialogContent className="max-w-[90vw] h-[90vh] flex flex-col p-0">

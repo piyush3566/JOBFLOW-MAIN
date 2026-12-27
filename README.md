@@ -33,9 +33,13 @@ A modern, AI-powered resume builder application built with React, TypeScript, an
 3. **Environment Setup**:
    Create a `.env` file in the root directory of the project and add your Groq API key:
    ```env
-   VITE_GROQ_API_KEY=your_groq_api_key_here
+   GROQ_API_KEY=your_groq_api_key_here
    ```
-   > **Note**: You can get an API key from the [Groq Console](https://console.groq.com/).
+   > **Note**: Do not add a `VITE_` prefix, because that would expose the key in the browser. On Vercel, add `GROQ_API_KEY` under the project's Environment Variables and redeploy.
+   >
+   > `npm run dev` does not run the AI endpoint (`api/enhance.ts`). To test it locally, use `npx vercel dev`.
+   >
+   > You can get an API key from the [Groq Console](https://console.groq.com/).
 
 4. **Run the development server**:
    ```bash

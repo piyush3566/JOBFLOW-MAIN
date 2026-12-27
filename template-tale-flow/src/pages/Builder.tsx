@@ -79,6 +79,8 @@ const Builder = () => {
             {steps.map((s, i) => (
               <button
                 key={s.label}
+                aria-label={s.label}
+                title={s.label}
                 onClick={() => setCurrentStep(i)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${i === currentStep
                   ? "gradient-primary text-primary-foreground"
@@ -88,7 +90,7 @@ const Builder = () => {
                   }`}
               >
                 <s.icon className="w-3.5 h-3.5" />
-                {s.label}
+                <span className="hidden xl:inline">{s.label}</span>
               </button>
             ))}
           </div>
@@ -110,8 +112,8 @@ const Builder = () => {
           </Link>
           <ResumeEnhancer />
           <ThemeToggle />
-          <Button size="sm" className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5" onClick={handleDownload}>
-            <Download className="w-4 h-4" /> <span className="hidden sm:inline">Download PDF</span>
+          <Button size="sm" aria-label="Download PDF" className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5" onClick={handleDownload}>
+            <Download className="w-4 h-4" /> <span className="hidden lg:inline">Download PDF</span>
           </Button>
         </div>
       </div>
