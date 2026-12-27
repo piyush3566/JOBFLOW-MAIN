@@ -3,7 +3,7 @@ import Groq from "groq-sdk";
 // Runs on Vercel's servers, so GROQ_API_KEY never reaches the browser.
 export const config = { maxDuration: 60 };
 
-const MODEL = "llama-3.3-70b-versatile";
+const MODEL = "openai/gpt-oss-120b";
 const MAX_BODY_CHARS = 50_000;
 const LIST_FIELDS = ["education", "experience", "skills", "projects", "certifications"];
 
