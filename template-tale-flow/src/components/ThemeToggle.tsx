@@ -3,13 +3,13 @@ import { Button } from "@/components/ui/button"
 import { useTheme } from "@/components/theme-provider"
 
 export function ThemeToggle() {
-    const { theme, setTheme } = useTheme()
+    const { setTheme } = useTheme()
 
     return (
         <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            onClick={() => setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark")}
             title="Toggle theme"
             className="rounded-xl w-9 h-9"
         >

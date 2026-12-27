@@ -1,87 +1,77 @@
 import { useState } from "react";
-import { useResume, Skill } from "@/context/ResumeContext";
-import { Input } from "@/components/ui/input";
+import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Plus, X, Wrench } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useResume, type Skill } from "@/context/ResumeContext";
+import { parseSkills } from "@/lib/skills";
+import { TextField } from "./fields";
 
-const levels = ["Beginner", "Intermediate", "Expert"] as const;
+const levels: Skill["level"][] = ["Beginner", "Intermediate", "Expert"];
 
-const levelColors: Record<string, string> = {
-  Beginner: "bg-accent text-accent-foreground",
-  Intermediate: "bg-primary/15 text-primary",
-  Expert: "gradient-primary text-primary-foreground",
-};
+const suggestions = [
+  "Communication", "Teamwork", "Problem solving", "Time management", "Microsoft Excel", "Customer service",
+  "Project management", "Data analysis", "JavaScript", "Python", "SQL", "React", "Leadership", "Public speaking",
+];
 
 const SkillsStep = () => {
-  const { data, addSkill, removeSkill } = useResume();
-  const [name, setName] = useState("");
-  const [level, setLevel] = useState<Skill["level"]>("Intermediate");
+  const { data, addSkill, removeSkill, updateSkill } = useResume();
+  const [input, setInput] = useState("");
+  const names = data.skills.map((skill) => skill.name);
+  const unused = parseSkills(suggestions.join(","), names).slice(0, 8);
 
-  const handleAdd = () => {
-    if (!name.trim()) return;
-    addSkill({ id: crypto.randomUUID(), name: name.trim(), level });
-    setName("");
-  };
+  const add = (text: string) =>
+    parseSkills(text, names).forEach((name) => addSkill({ id: crypto.randomUUID(), name, level: "Intermediate" }));
 
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-lg font-semibold mb-1">Skills</h3>
-        <p className="text-sm text-muted-foreground">Add your technical and soft skills</p>
+        <h3 className="mb-1 text-lg font-semibold">Skills</h3>
+        <p className="text-sm text-muted-foreground">Type or paste several at once, separated by commas.</p>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <Input
-          value={name}
-          onChange={e => setName(e.target.value)}
-          onKeyDown={e => e.key === "Enter" && handleAdd()}
-          placeholder="e.g. React, Python, Project Management"
-          className="rounded-xl flex-1"
-        />
-        <div className="flex gap-2">
-          {levels.map(l => (
-            <Button
-              key={l}
-              variant={level === l ? "default" : "outline"}
-              size="sm"
-              onClick={() => setLevel(l)}
-              className={`rounded-xl text-xs ${level === l ? "gradient-primary text-primary-foreground border-0" : ""}`}
-            >
-              {l}
-            </Button>
-          ))}
+      <form
+        className="flex items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          add(input);
+          setInput("");
+        }}
+      >
+        <TextField label="Your skills" value={input} onChange={setInput} placeholder="React, Python, Teamwork" autoComplete="off" className="min-w-0 flex-1" />
+        <Button type="submit" className="h-10 gap-1.5 rounded-xl"><Plus className="h-4 w-4" /> Add</Button>
+      </form>
+
+      {unused.length > 0 && (
+        <div>
+          <p className="mb-2 text-sm text-muted-foreground">Common skills. Add only the ones you have.</p>
+          <div className="flex flex-wrap gap-2">
+            {unused.map((name) => (
+              <Button key={name} variant="outline" size="sm" onClick={() => add(name)} className="gap-1 rounded-full border-dashed bg-transparent font-normal">
+                <Plus className="h-3.5 w-3.5" /> {name}
+              </Button>
+            ))}
+          </div>
         </div>
-        <Button onClick={handleAdd} className="gradient-primary text-primary-foreground border-0 rounded-xl gap-1.5">
-          <Plus className="w-4 h-4" /> Add
-        </Button>
-      </div>
+      )}
 
-      <div className="flex flex-wrap gap-2">
-        <AnimatePresence mode="popLayout">
-          {data.skills.map(skill => (
-            <motion.span
-              key={skill.id}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium ${levelColors[skill.level]}`}
-            >
-              {skill.name}
-              <span className="text-xs opacity-70">· {skill.level}</span>
-              <button onClick={() => removeSkill(skill.id)} className="ml-1 opacity-60 hover:opacity-100">
-                <X className="w-3 h-3" />
-              </button>
-            </motion.span>
+      {data.skills.length > 0 && (
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+          {data.skills.map((skill) => (
+            <li key={skill.id} className="flex items-center gap-2 py-1.5 pl-4 pr-2">
+              <span className="min-w-0 flex-1 break-words text-sm font-medium">{skill.name}</span>
+              <select
+                aria-label={`Level for ${skill.name}`}
+                value={skill.level}
+                onChange={(e) => updateSkill(skill.id, { level: e.target.value as Skill["level"] })}
+                className="h-9 rounded-lg border-0 bg-card px-2 text-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {levels.map((level) => <option key={level}>{level}</option>)}
+              </select>
+              <Button variant="ghost" size="icon" aria-label={`Remove ${skill.name}`} onClick={() => removeSkill(skill.id)} className="h-9 w-9 text-muted-foreground">
+                <X className="h-4 w-4" />
+              </Button>
+            </li>
           ))}
-        </AnimatePresence>
-      </div>
-
-      {data.skills.length === 0 && (
-        <div className="text-center py-10 text-muted-foreground">
-          <Wrench className="w-10 h-10 mx-auto mb-3 opacity-30" />
-          <p className="text-sm">No skills added yet. Type a skill and press Enter or click Add.</p>
-        </div>
+        </ul>
       )}
     </div>
   );

@@ -15,12 +15,14 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        display: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        highlight: "hsl(var(--highlight) / <alpha-value>)",
+        ink: "hsl(var(--ink) / <alpha-value>)",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
