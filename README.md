@@ -19,7 +19,7 @@ A modern, AI-powered resume builder application built with React, TypeScript, an
 - **State Management**: React Context / Hooks
 - **Data Fetching/AI**: [Groq SDK](https://console.groq.com/docs/libraries)
 - **Forms**: React Hook Form + Zod validation
-- **PDF Generation**: html2pdf.js
+- **PDF Generation**: the browser's own Save as PDF
 
 ## 📦 Installation & Setup
 

@@ -13,7 +13,7 @@ import { templates } from "@/data/templates";
 const steps = [
   { title: "Fill in your details", desc: "Add your experience, education, skills and projects. Pick a font at the side and watch the page update." },
   { title: "Polish the wording", desc: "Let AI tidy up your summary and descriptions, then compare both versions side by side." },
-  { title: "Download the PDF", desc: "Switch templates whenever you like, then save your resume in one click." },
+  { title: "Save the PDF", desc: "Switch templates whenever you like, then save your resume as a PDF." },
 ];
 
 // Real results from the app's AI. "mark" is the part to highlight.
