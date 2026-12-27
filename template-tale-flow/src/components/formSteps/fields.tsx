@@ -172,7 +172,7 @@ export function EntryList<T extends { id: string }>({
         <div key={item.id} id={`entry-${item.id}`} className="glass-card space-y-4 p-5">
           <div className="flex items-center justify-between gap-2">
             <p className="flex min-w-0 items-center gap-2 text-sm font-medium">
-              <Icon className="h-4 w-4 shrink-0 text-primary" />
+              <Icon className="h-4 w-4 shrink-0 text-accent-foreground" />
               <span className="truncate">{getName(item) || `New ${noun}`}</span>
             </p>
             <Button

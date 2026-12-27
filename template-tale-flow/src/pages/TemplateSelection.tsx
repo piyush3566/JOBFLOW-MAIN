@@ -55,7 +55,7 @@ const TemplateSelection = () => {
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">{t.name}</h3>
                   {data.selectedTemplate === t.id && (
-                    <span className="text-xs font-medium text-primary bg-accent px-2 py-0.5 rounded-full">Selected</span>
+                    <span className="text-xs font-medium text-accent-foreground bg-accent px-2 py-0.5 rounded-full">Selected</span>
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">{t.desc}</p>

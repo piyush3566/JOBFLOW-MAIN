@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const link = "text-primary underline underline-offset-4";
+const link = "text-accent-foreground underline underline-offset-4";
 
 const Privacy = () => (
   <div className="min-h-screen bg-background">

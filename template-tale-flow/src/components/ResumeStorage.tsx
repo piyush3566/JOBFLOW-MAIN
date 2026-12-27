@@ -39,7 +39,7 @@ export const ResumeStorage = () => {
     <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-4">
       <p role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground">
         {saved ? (
-          <><Check className="h-4 w-4 text-primary" /> Saved on this device</>
+          <><Check className="h-4 w-4 text-accent-foreground" /> Saved on this device</>
         ) : (
           <><TriangleAlert className="h-4 w-4 text-destructive" /> Not saved. Your browser is blocking storage.</>
         )}
